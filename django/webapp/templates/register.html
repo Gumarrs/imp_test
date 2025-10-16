@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Register - IMP Blog{% endblock %}
+{% block content %}
+<div class="flex justify-center items-center min-h-[70vh]">
+  <div class="card w-full max-w-md bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title justify-center text-2xl mb-3">Register</h2>
+      <form method="POST" class="space-y-3">
+        {% csrf_token %}
+        <div>
+          <label class="label"><span class="label-text">Nama Lengkap</span></label>
+          <input type="text" name="name" required class="input input-bordered w-full" placeholder="Nama kamu" />
+        </div>
+        <div>
+          <label class="label"><span class="label-text">Email</span></label>
+          <input type="email" name="email" required class="input input-bordered w-full" placeholder="your@email"/>
+        </div>
+        <div>
+          <label class="label"><span class="label-text">Password</span></label>
+          <input type="password" name="password" required class="input input-bordered w-full" placeholder="••••••" />
+        </div>
+        <button class="btn btn-primary w-full mt-4">Daftar</button>
+      </form>
+      <p class="text-center mt-3 text-sm">
+        Sudah punya akun?
+        <a href="{% url 'login' %}" class="link link-primary">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

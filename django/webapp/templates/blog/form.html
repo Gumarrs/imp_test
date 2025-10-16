@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ action|capfirst }} Post - IMP Blog{% endblock %}
+{% block content %}
+<div class="card bg-base-100 shadow-xl max-w-3xl mx-auto">
+  <div class="card-body">
+    <h2 class="card-title text-2xl mb-3">{{ action|capfirst }} Post</h2>
+<form method="POST" enctype="multipart/form-data" class="space-y-4">
+  {% csrf_token %}
+
+  <div>
+    <label class="label"><span class="label-text">Title</span></label>
+    <input type="text" name="title" class="input input-bordered w-full"
+           value="{{ post.title|default:'' }}" required />
+  </div>
+
+  <div>
+    <label class="label"><span class="label-text">Content</span></label>
+    <textarea name="content" class="textarea textarea-bordered w-full h-40" required>{{ post.content|default:'' }}</textarea>
+  </div>
+
+  <div>
+    <label class="label"><span class="label-text">Image (optional)</span></label>
+    <input type="file" name="image" accept="image/*" class="file-input file-input-bordered w-full" />
+    {% if post.image %}
+      <p class="mt-2 text-sm">Current: <img src="{{ post.image.url }}" class="w-32 rounded-lg mt-1"></p>
+    {% endif %}
+  </div>
+
+  <button class="btn btn-primary w-full">Save</button>
+</form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}IMP Blog{% endblock %}</title>
+
+  <!-- DaisyUI + Tailwind CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 text-base-content min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="navbar bg-base-100 shadow-md px-6">
+    <div class="flex-1">
+      <a class="text-xl font-bold text-primary" href="/blog/">📰 IMP Blog</a>
+    </div>
+    {% if request.session.user_id %}
+    <div class="flex-none">
+      <span class="mr-4">Hi, {{ request.session.user_name }}</span>
+      <!-- Trigger button -->
+      <button class="btn btn-sm btn-outline btn-error" onclick="logout_modal.showModal()">
+        Logout
+      </button>
+    </div>
+    {% endif %}
+  </nav>
+
+  <!-- Content -->
+  <main class="flex-grow container mx-auto px-4 py-8">
+
+    {# ✅ ALERT MESSAGES BLOCK #}
+    {% if messages %}
+      <div class="space-y-3 mb-6">
+        {% for message in messages %}
+          {% if message.tags == 'error' %}
+            <div role="alert" class="alert alert-error shadow-lg">
+              <span>{{ message }}</span>
+            </div>
+          {% elif message.tags == 'success' %}
+            <div role="alert" class="alert alert-success shadow-lg">
+              <span>{{ message }}</span>
+            </div>
+          {% else %}
+            <div role="alert" class="alert shadow-lg">
+              <span>{{ message }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer footer-center bg-base-100 text-base-content p-4 border-t">
+    <aside>
+      <p>© 2025  Assessment Agus</p>
+    </aside>
+  </footer>
+
+  <!-- ✅ Logout Modal -->
+  <dialog id="logout_modal" class="modal">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg text-error">Konfirmasi Logout</h3>
+      <p class="py-2">Yakin mau keluar dari akun ini?</p>
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn">Batal</button>
+        </form>
+        <a href="/logout" class="btn btn-error text-white">Logout</a>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+      <button>close</button>
+    </form>
+  </dialog>
+
+  <!-- Optional: auto-hide alert -->
+  <script>
+    setTimeout(() => {
+      document.querySelectorAll('.alert').forEach(el => el.classList.add('hidden'));
+    }, 3000);
+  </script>
+
+</body>
+</html>

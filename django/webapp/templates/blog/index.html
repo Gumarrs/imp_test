@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Blog Posts - IMP Blog{% endblock %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+  <h1 class="text-3xl font-bold">All Posts</h1>
+  <a href="{% url 'blog_create' %}" class="btn btn-primary">+ New Post</a>
+</div>
+
+{% if page_obj %}
+  <!-- Grid layout -->
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for post in page_obj %}
+      <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition duration-300 border border-base-200">
+        
+        {% if post.image %}
+        <figure class="relative">
+          <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-56 object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent rounded-t-xl"></div>
+          <h3 class="absolute bottom-2 left-4 text-white text-lg font-semibold line-clamp-1">{{ post.title }}</h3>
+        </figure>
+        {% endif %}
+        
+        <div class="card-body">
+          {% if not post.image %}
+          <h2 class="card-title text-primary line-clamp-1">
+            <a href="{% url 'blog_detail' post.id %}" class="link link-hover">{{ post.title }}</a>
+          </h2>
+          {% endif %}
+          
+          <p class="text-sm text-gray-500">By {{ post.author.name }} • {{ post.created_at|date:"d M Y H:i" }}</p>
+          <p class="text-sm mt-2 line-clamp-3">{{ post.content|truncatewords:25 }}</p>
+          
+          <div class="card-actions justify-between items-center mt-4">
+            <a href="{% url 'blog_detail' post.id %}" class="link link-primary text-sm">Read More →</a>
+            <div class="flex gap-2">
+              <a href="{% url 'blog_edit' post.id %}" class="btn btn-sm btn-outline btn-info">Edit</a>
+              <form method="POST" action="{% url 'blog_delete' post.id %}" onsubmit="return confirm('Hapus post ini?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-error text-white">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  <div class="join mt-10 flex justify-center">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="join-item btn">« Prev</a>
+    {% else %}
+      <button class="join-item btn btn-disabled">« Prev</button>
+    {% endif %}
+
+    <button class="join-item btn btn-ghost">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</button>
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="join-item btn">Next »</a>
+    {% else %}
+      <button class="join-item btn btn-disabled">Next »</button>
+    {% endif %}
+  </div>
+
+{% else %}
+  <div class="text-center py-20">
+    <p class="text-lg text-gray-500">Belum ada postingan.</p>
+  </div>
+{% endif %}
+
+{% endblock %}
+
